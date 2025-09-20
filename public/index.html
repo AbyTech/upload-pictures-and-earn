@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestEarn - Modern Investment Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Login/Register Section -->
+    <div id="auth-section" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-chart-line"></i> InvestEarn</h1>
+                <p>Earn money by uploading pictures, performing tasks and refering friends</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="form-container active">
+                <h2>Welcome Back</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="showRegister">Create Account</a></p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="form-container">
+                <h2>Join InvestEarn</h2>
+                <form id="registerForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="registerName" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="registerEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerPassword" placeholder="Password (min. 6 characters)" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-gift"></i>
+                        <input type="text" id="referralCode" placeholder="Referral Code (Optional)">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Create Account</span>
+                        <i class="fas fa-user-plus"></i>
+                    </button>
+                </form>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="dashboard-container" style="display: none;">
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-chart-line"></i> InvestEarn</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-page="overview" class="active"><i class="fas fa-home"></i> Overview</a></li>
+                <li><a href="#" data-page="tasks"><i class="fas fa-tasks"></i> Earn Tasks</a></li>
+                <li><a href="#" data-page="upload"><i class="fas fa-upload"></i> Upload Pictures</a></li>
+                <li><a href="#" data-page="referral"><i class="fas fa-users"></i> Referrals</a></li>
+                <li><a href="#" data-page="withdraw"><i class="fas fa-money-bill-wave"></i> Withdraw</a></li>
+                <li><a href="#" data-page="profile"><i class="fas fa-user-cog"></i> Profile</a></li>
+                <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img id="userAvatar" src="/uploads/default-avatar.png" alt="User Avatar">
+                    </div>
+                    <div class="user-details">
+                        <h4 id="userName">Loading...</h4>
+                        <p id="userEmail">Loading...</p>
+                    </div>
+                </div>
+                <div class="balance-display">
+                    <div class="balance-card">
+                        <i class="fas fa-wallet"></i>
+                        <div>
+                            <span>Current Balance</span>
+                            <h3 id="currentBalance">₦0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Overview Page -->
+                <div id="overview-page" class="page active">
+                    <div class="page-header">
+                        <h2>Dashboard Overview</h2>
+                        <p>Welcome back! Here's your account summary.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card balance-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="dashboardBalance">₦0</h3>
+                                <p>Total Balance</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card uploads-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalUploads">0</h3>
+                                <p>Pictures Uploaded</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card referrals-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalReferrals">0</h3>
+                                <p>Successful Referrals</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card earnings-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalEarnings">₦0</h3>
+                                <p>Total Earnings</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <div class="chart-card">
+                            <h3>Earnings Overview</h3>
+                            <canvas id="earningsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="daily-bonus-section">
+                        <div class="bonus-card">
+                            <div class="bonus-header">
+                                <h3><i class="fas fa-gift"></i> Daily Login Bonus</h3>
+                                <div class="streak-display">
+                                    <span id="currentStreak">0</span> day streak
+                                </div>
+                            </div>
+                            <div class="bonus-content">
+                                <p>Login daily to maintain your streak and earn bigger bonuses!</p>
+                                <button id="claimDailyBonus" class="btn btn-primary">
+                                    <i class="fas fa-calendar-check"></i> Claim Daily Bonus
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div id="recentActivity" class="activity-list">
+                            <!-- Activity items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasks Page -->
+                <div id="tasks-page" class="page">
+                    <div class="page-header">
+                        <h2>Earning Tasks</h2>
+                        <p>Complete tasks to earn extra money! New tasks available daily.</p>
+                    </div>
+
+                    <div class="task-stats">
+                        <div class="task-stat-card">
+                            <div class="stat-icon daily-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="dailyTasksCompleted">0</h3>
+                                <p>Daily Tasks Completed</p>
+                            </div>
+                        </div>
+                        <div class="task-stat-card">
+                            <div class="stat-icon total-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalTasksCompletedStat">0</h3>
+                                <p>Total Tasks Completed</p>
+                            </div>
+                        </div>
+                        <div class="task-stat-card">
+                            <div class="stat-icon streak-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="streakDays">0</h3>
+                                <p>Login Streak</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-categories">
+                        <div class="category-filters">
+                            <button class="filter-btn active" data-category="all">All Tasks</button>
+                            <button class="filter-btn" data-category="daily">Daily</button>
+                            <button class="filter-btn" data-category="profile">Profile</button>
+                            <button class="filter-btn" data-category="social">Social</button>
+                            <button class="filter-btn" data-category="survey">Surveys</button>
+                            <button class="filter-btn" data-category="watch">Watch</button>
+                        </div>
+
+                        <div class="tasks-grid" id="tasksGrid">
+                            <!-- Tasks will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="task-history">
+                        <h3>Completed Tasks</h3>
+                        <div id="taskHistory" class="history-list">
+                            <!-- Task history will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Page -->
+                <div id="upload-page" class="page">
+                    <div class="page-header">
+                        <h2>Upload Pictures</h2>
+                        <p>Earn ₦50 for each picture you upload!</p>
+                    </div>
+
+                    <div class="upload-section">
+                        <div class="upload-card">
+                            <div class="upload-area" id="uploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h3>Drop your images here or click to browse</h3>
+                                <p>JPG, PNG, GIF up to 10MB</p>
+                                <input type="file" id="pictureUpload" accept="image/*" style="display: none;">
+                            </div>
+                            <button id="uploadBtn" class="btn btn-primary" style="display: none;">
+                                <i class="fas fa-upload"></i> Upload Picture
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="upload-profile-section">
+                        <div class="profile-upload-card">
+                            <h3>Update Profile Picture</h3>
+                            <p>Upload your profile picture and earn ₦50!</p>
+                            <input type="file" id="profilePictureUpload" accept="image/*" style="display: none;">
+                            <button class="btn btn-secondary" onclick="document.getElementById('profilePictureUpload').click()">
+                                <i class="fas fa-user-circle"></i> Upload Profile Picture
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Referral Page -->
+                <div id="referral-page" class="page">
+                    <div class="page-header">
+                        <h2>Referral Program</h2>
+                        <p>Earn ₦100 for each friend who joins using your referral code!</p>
+                    </div>
+
+                    <div class="referral-section">
+                        <div class="referral-card">
+                            <div class="referral-code-display">
+                                <h3>Your Referral Code</h3>
+                                <div class="code-container">
+                                    <input type="text" id="referralCodeDisplay" readonly>
+                                    <button id="copyReferralCode" class="btn btn-secondary">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="referral-link-display">
+                                <h3>Share Your Link</h3>
+                                <div class="code-container">
+                                    <input type="text" id="referralLinkDisplay" readonly>
+                                    <button id="copyReferralLink" class="btn btn-secondary">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="social-share">
+                                <h3>Share on Social Media</h3>
+                                <div class="social-buttons">
+                                    <button class="btn btn-whatsapp" id="shareWhatsapp">
+                                        <i class="fab fa-whatsapp"></i> WhatsApp
+                                    </button>
+                                    <button class="btn btn-twitter" id="shareTwitter">
+                                        <i class="fab fa-twitter"></i> Twitter
+                                    </button>
+                                    <button class="btn btn-facebook" id="shareFacebook">
+                                        <i class="fab fa-facebook"></i> Facebook
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Withdraw Page -->
+                <div id="withdraw-page" class="page">
+                    <div class="page-header">
+                        <h2>Withdraw Funds</h2>
+                        <p>Minimum withdrawal amount: ₦5,000</p>
+                    </div>
+
+                    <div class="withdraw-section">
+                        <div class="withdraw-card">
+                            <form id="withdrawForm">
+                                <div class="input-group">
+                                    <label>Amount to Withdraw (₦)</label>
+                                    <input type="number" id="withdrawAmount" min="5000" placeholder="5000" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-money-bill-wave"></i> Request Withdrawal
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="bank-details-section">
+                            <h3>Bank Account Details</h3>
+                            <div class="bank-details-card">
+                                <form id="bankDetailsForm">
+                                    <div class="input-group">
+                                        <label>Account Number</label>
+                                        <input type="text" id="accountNumber" placeholder="1234567890" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Bank Name</label>
+                                        <input type="text" id="bankName" placeholder="e.g., First Bank" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Account Name</label>
+                                        <input type="text" id="accountName" placeholder="Full Name" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-secondary">
+                                        <i class="fas fa-save"></i> Save Bank Details
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="withdrawal-history">
+                            <h3>Withdrawal History</h3>
+                            <div id="withdrawalHistory" class="history-list">
+                                <!-- Withdrawal history will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Page -->
+                <div id="profile-page" class="page">
+                    <div class="page-header">
+                        <h2>Profile Settings</h2>
+                        <p>Manage your account information and earn rewards for completion</p>
+                    </div>
+
+                    <div class="profile-completion">
+                        <div class="completion-card">
+                            <h3>Profile Completion</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="profileProgress" style="width: 20%"></div>
+                            </div>
+                            <p><span id="profilePercentage">20</span>% Complete - Earn up to ₦200 for 100% completion!</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-sections">
+                        <div class="profile-card">
+                            <h3>Profile Picture</h3>
+                            <div class="profile-avatar">
+                                <img id="profileAvatar" src="/uploads/default-avatar.png" alt="Profile Avatar">
+                                <button class="change-avatar-btn" onclick="document.getElementById('profilePictureUpload').click()">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <p class="reward-text"><i class="fas fa-coins"></i> Earn ₦50 for uploading profile picture</p>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3>Basic Information</h3>
+                            <form id="profileForm">
+                                <div class="input-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profileName" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="profileEmail" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Update Profile
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3>Social Media Links</h3>
+                            <p class="reward-text"><i class="fas fa-coins"></i> Earn ₦40 for adding social links</p>
+                            <form id="socialLinksForm">
+                                <div class="input-group">
+                                    <label>Facebook Profile</label>
+                                    <input type="url" id="facebookLink" placeholder="https://facebook.com/yourprofile">
+                                </div>
+                                <div class="input-group">
+                                    <label>Twitter Handle</label>
+                                    <input type="text" id="twitterLink" placeholder="@yourusername">
+                                </div>
+                                <div class="input-group">
+                                    <label>Instagram Profile</label>
+                                    <input type="text" id="instagramLink" placeholder="@yourusername">
+                                </div>
+                                <div class="input-group">
+                                    <label>LinkedIn Profile</label>
+                                    <input type="url" id="linkedinLink" placeholder="https://linkedin.com/in/yourprofile">
+                                </div>
+                                <button type="submit" class="btn btn-secondary">
+                                    <i class="fas fa-share-alt"></i> Update Social Links
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3>Preferences</h3>
+                            <form id="preferencesForm">
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="notifications" checked>
+                                        <span class="checkmark"></span>
+                                        Enable push notifications
+                                    </label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="newsletter">
+                                        <span class="checkmark"></span>
+                                        Subscribe to newsletter
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-secondary">
+                                    <i class="fas fa-cog"></i> Update Preferences
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3>Account Statistics</h3>
+                            <div class="stats-row">
+                                <div class="stat-item">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <div>
+                                        <strong>Member Since</strong>
+                                        <span id="memberSince">Today</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-fire"></i>
+                                    <div>
+                                        <strong>Longest Streak</strong>
+                                        <span id="longestStreak">0 days</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-trophy"></i>
+                                    <div>
+                                        <strong>Tasks Completed</strong>
+                                        <span id="tasksCompletedProfile">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="taskModalClose">&times;</span>
+            <div id="taskModalContent">
+                <!-- Task completion content will be populated here -->
+                 <p>Your balance has been added check your balance</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
