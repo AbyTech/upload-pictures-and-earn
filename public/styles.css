@@ -1,3 +1,26 @@
+/* Hamburger styles */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    margin-right: 1rem;
+    z-index: 1100;
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        position: absolute;
+        left: 1rem;
+        top: 1.5rem;
+    }
+    .top-bar {
+        position: relative;
+    }
+}
 * {
     margin: 0;
     padding: 0;

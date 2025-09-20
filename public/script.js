@@ -742,6 +742,24 @@ document.addEventListener('DOMContentLoaded', () => {
             taskModal.style.display = 'none';
         }
     });
+
+    // Hamburger menu for mobile sidebar
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const sidebar = document.querySelector('.sidebar');
+    if (hamburgerBtn && sidebar) {
+        hamburgerBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+    }
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768 && sidebar && sidebar.classList.contains('open')) {
+            if (!sidebar.contains(e.target) && e.target !== hamburgerBtn) {
+                sidebar.classList.remove('open');
+            }
+        }
+    });
 });
 
 // Task Management Functions that takes care of the task page
